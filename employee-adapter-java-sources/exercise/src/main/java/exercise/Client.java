@@ -22,7 +22,15 @@ public class Client {
 
     // TODO: Wrap each legacy object with the right adapter and collect into one list
     List<Employee> all = new ArrayList<>();
-
+    for (EmployeeCSV csv : csvRows) {
+        all.add(new EmployeeCsvAdapter(csv));
+    }
+    for (EmployeeDB db : dbRows) {
+        all.add(new EmployeeDbAdapter(db));
+    }
+    for (EmployeeLDAP ldap : ldapRows) {
+        all.add(new EmployeeLdapAdapter(ldap));
+    }
 
     EmployeePrinter.print(all);
   }
